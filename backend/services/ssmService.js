@@ -1,11 +1,7 @@
-import {
-  SSMClient,
-  GetParametersCommand
-} from "@aws-sdk/client-ssm";
+import { SSMClient, GetParametersCommand } from "@aws-sdk/client-ssm";
+import { getAwsConfig } from "./awsConfig.js";
 
-const ssm = new SSMClient({
-  region: "ap-south-1"
-});
+const ssm = new SSMClient(getAwsConfig());
 
 export async function loadSecrets() {
   const command = new GetParametersCommand({
@@ -13,9 +9,9 @@ export async function loadSecrets() {
       "/codebase-rag/OPENAI_API_KEY",
       "/codebase-rag/SUPABASE_URL",
       "/codebase-rag/SUPABASE_ANON_KEY",
-      "/codebase-rag/SUPABASE_SERVICE_ROLE_KEY"
+      "/codebase-rag/SUPABASE_SERVICE_ROLE_KEY",
     ],
-    WithDecryption: true
+    WithDecryption: true,
   });
 
   const response = await ssm.send(command);

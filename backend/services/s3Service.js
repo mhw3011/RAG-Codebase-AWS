@@ -4,10 +4,9 @@ import {
   GetObjectCommand,
   DeleteObjectCommand,
 } from "@aws-sdk/client-s3";
+import { getAwsConfig } from "./awsConfig.js";
 
-const s3 = new S3Client({
-  region: "ap-south-1",
-});
+const s3 = new S3Client(getAwsConfig());
 
 const BUCKET_NAME = "codebase-rag-s3";
 

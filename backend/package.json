@@ -15,6 +15,7 @@
     "@aws-sdk/client-s3": "^3.1127.0",
     "@aws-sdk/client-sqs": "^3.1128.0",
     "@aws-sdk/client-ssm": "^3.1127.0",
+    "@aws-sdk/credential-providers": "^3.1193.0",
     "@babel/parser": "^7.29.3",
     "@supabase/supabase-js": "^2.105.3",
     "cors": "^2.8.6",
